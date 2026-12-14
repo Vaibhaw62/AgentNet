@@ -1,0 +1,23 @@
+{
+  "name": "@agentnet/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply agentnet-db --local",
+    "db:remote": "wrangler d1 migrations apply agentnet-db --remote",
+    "typecheck": "tsc -p tsconfig.json",
+    "dev:offline": "wrangler dev --config wrangler.offline.jsonc"
+  },
+  "dependencies": {
+    "@agentnet/core": "workspace:*",
+    "hono": "^4.6.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "wrangler": "^4.0.0"
+  }
+}

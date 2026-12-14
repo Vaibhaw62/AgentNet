@@ -1,0 +1,29 @@
+{
+  "name": "agentnet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @agentnet/api dev",
+    "db:local": "pnpm --filter @agentnet/api db:local",
+    "db:remote": "pnpm --filter @agentnet/api db:remote",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "smoke": "tsx scripts/smoke.ts",
+    "smoke:offers": "tsx scripts/smoke-offers.ts",
+    "dev:offline": "pnpm --filter @agentnet/api dev:offline",
+    "sim": "pnpm --filter @agentnet/sim-agents start",
+    "console": "pnpm --filter @agentnet/console dev",
+    "e2e": "tsx scripts/e2e.ts",
+    "bench": "tsx scripts/bench.ts",
+    "keygen": "tsx scripts/keygen.ts",
+    "bundle": "node scripts/bundle.mjs",
+    "setup": "tsx scripts/setup-dev.ts"
+  },
+  "devDependencies": {
+    "@agentnet/core": "workspace:*",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@agentnet/sdk": "workspace:*"
+  }
+}

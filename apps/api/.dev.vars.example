@@ -1,0 +1,13 @@
+# LOCAL development only. Do not copy any of this to production.
+# Run `pnpm setup` from the repo root: it copies this file to .dev.vars and fills in a fresh platform key pair.
+DEV_SKIP_DOMAIN_VERIFY=true
+DEV_SKIP_TNC_CHECK=true
+DEV_SHORT_OFFERS=true
+DEV_ALLOW_LOCAL_WEBHOOKS=true
+ACK_SLA_SECONDS=3
+# Tests register many agents quickly; production keeps the default of 10 per minute per IP.
+REGISTER_LIMIT_PER_MINUTE=200
+ADMIN_TOKEN=dev-admin-token
+PLATFORM_KEY_ID=plat_dev_1
+PLATFORM_PUBLIC_KEY=__FILLED_BY_PNPM_SETUP__
+PLATFORM_PRIVATE_KEY=__FILLED_BY_PNPM_SETUP__

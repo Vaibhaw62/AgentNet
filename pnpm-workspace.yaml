@@ -1,0 +1,12 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm blocks install scripts by default. These two fetch the local Workers runtime and the bundler.
+# Newer pnpm reads allowBuilds; pnpm 10 reads onlyBuiltDependencies. Both are listed on purpose.
+allowBuilds:
+  esbuild: true
+  workerd: true
+onlyBuiltDependencies:
+  - esbuild
+  - workerd

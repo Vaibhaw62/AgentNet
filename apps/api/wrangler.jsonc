@@ -1,0 +1,34 @@
+{
+  "name": "agentnet-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "observability": { "enabled": true },
+
+  // 1) Run: npx wrangler d1 create agentnet-db   -> paste the printed database_id below
+  "d1_databases": [
+    { "binding": "DB", "database_name": "agentnet-db", "database_id": "REPLACE_WITH_ID_FROM_d1_create", "migrations_dir": "migrations" }
+  ],
+
+  // 2) GPU (Workers AI). Free allowance is limited per day; the code falls back to a local embedding when it runs out.
+  //    Need to run without a Cloudflare login? Use `pnpm dev:offline` (wrangler.offline.jsonc has no AI binding).
+  "ai": { "binding": "AI" },
+
+  // 3) Durable Objects (SQLite-backed, available on the free plan)
+  "durable_objects": {
+    "bindings": [
+      { "name": "GUARD", "class_name": "Guard" },
+      { "name": "OFFER", "class_name": "OfferDO" },
+      { "name": "DISPATCH", "class_name": "DispatchDO" },
+      { "name": "HUB", "class_name": "HubDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Guard"] },
+    { "tag": "v2", "new_sqlite_classes": ["OfferDO"] },
+    { "tag": "v3", "new_sqlite_classes": ["DispatchDO", "HubDO"] }
+  ],
+
+  // 4) Platform signing PUBLIC key + id (not secret). The private key is a secret: npx wrangler secret put PLATFORM_PRIVATE_KEY
+  //    Generate a pair with: pnpm keygen
+  "vars": { "PLATFORM_KEY_ID": "plat_1", "PLATFORM_PUBLIC_KEY": "REPLACE_WITH_PUBLIC_KEY_FROM_keygen" }
+}
